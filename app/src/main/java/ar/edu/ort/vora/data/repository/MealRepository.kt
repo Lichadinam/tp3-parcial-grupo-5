@@ -14,10 +14,15 @@ class MealRepository @Inject constructor(
     private val mealDao: MealDao
 ) {
 
-
     // Usa tu getbyDate() del DAO
     fun getMealsByDate(fecha: String): Flow<List<Meal>> {
         return mealDao.getbyDate(fecha).map { entities ->
+            entities.map { entity -> entity.toDomain() }
+        }
+    }
+
+    fun getMealsBetweenDates(startDate: String, endDate: String): Flow<List<Meal>> {
+        return mealDao.getMealsBetweenDates(startDate, endDate).map { entities ->
             entities.map { entity -> entity.toDomain() }
         }
     }
